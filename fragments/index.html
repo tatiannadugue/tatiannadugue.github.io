@@ -25,6 +25,7 @@ a{color:var(--teal-dark)}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
 .serif{font-family:"EB Garamond",Georgia,serif}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--teal-dark);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -118,7 +119,7 @@ img{max-width:100%;height:auto;display:block}
       <h1>Fragments</h1>
       <p class="sub">A Poetry Anthology by Tatianna Dugué</p>
       <p class="blurb">Ten years in the making, <em>Fragments</em> alternates between short fragments and complete poems, inviting you to fill in the blanks with your own memories or ponderings. Its poems search for connection to the aging self, to others and to the universe, writing about motherhood and the feminine, sapphic love, aging and consumption.</p>
-      <div class="buy">
+      <div class="buy" id="buy">
         <div class="option">
           <h2>Digital edition</h2>
           <p>The PDF, plus the interactive edition online: live readings of selected poems and a table of contents that takes you straight to your favorites.</p>
@@ -233,7 +234,41 @@ img{max-width:100%;height:auto;display:block}
 .store:hover{background:var(--teal);color:#fff}
 .store .go{font-weight:400;font-size:14px}
 .store.soon{opacity:.5;pointer-events:none;border-style:dashed}
-@media (max-width:760px){.reviews .wrap{grid-template-columns:minmax(0,1fr)}}
+.said{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:clamp(12px,3vw,32px)}
+.said h3,.write h3{font:500 26px/1.15 "EB Garamond",Georgia,serif;margin:0 0 14px}
+.carousel{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.slides::-webkit-scrollbar{display:none}
+.review{flex:0 0 100%;min-width:0;scroll-snap-align:start;background:var(--paper);border-radius:16px;padding:26px 28px;display:flex;flex-direction:column;gap:10px;min-height:230px}
+.stars-show{display:flex;gap:3px;color:#c98a00}
+.stars-show svg{width:22px;height:22px}
+.review h4{margin:0;font:500 24px/1.2 "EB Garamond",Georgia,serif}
+.review p{margin:0;color:var(--ink);max-width:none}
+.review .who{margin-top:auto;font-size:14px;color:var(--muted)}
+.empty-reviews{background:var(--paper);border-radius:16px;padding:26px 28px;color:var(--muted)}
+.car-nav{display:flex;align-items:center;gap:8px;margin-top:12px}
+.car-nav button{width:44px;height:44px;border-radius:999px;border:2px solid var(--teal);background:transparent;color:var(--teal-dark);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.car-nav button:hover{background:var(--teal);color:#fff}
+.car-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.car-nav .pos{font-size:14px;color:var(--teal-dark);margin-left:6px}
+.write{background:var(--paper);border-radius:16px;padding:22px}
+.write form{display:grid;gap:12px}
+.write label{display:grid;gap:5px;font-size:14px;font-weight:700}
+.write .opt{font-weight:400;color:var(--muted)}
+.write input[type=text],.write textarea{font:16px Lato,sans-serif;border:1px solid #b9d3de;border-radius:10px;padding:10px 12px;width:100%}
+.write textarea{min-height:96px;resize:vertical}
+.rate{border:0;margin:0;padding:0}
+.rate legend{font-size:14px;font-weight:700;padding:0;margin-bottom:4px}
+.rate .row{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{cursor:pointer;color:#c9d6dc;display:inline-flex;padding:2px}
+.rate label svg{width:34px;height:34px}
+.rate input:checked ~ label,.rate label:hover,.rate label:hover ~ label{color:#c98a00}
+.rate input:focus-visible + label{outline:3px solid var(--teal-dark);border-radius:6px}
+.write .btn{margin-top:0}
+.write .note{margin:0;font-size:13px;color:var(--muted)}
+.write .msg{margin:0;font-size:14px;color:var(--teal-dark);min-height:1.2em}
+@media (max-width:760px){.reviews .wrap,.said{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="reviews" aria-labelledby="reviews-h">
   <div class="wrap">
@@ -253,6 +288,42 @@ img{max-width:100%;height:auto;display:block}
       <a class="store" href="PASTE-AMAZON-US-LINK-HERE" target="_blank" rel="noopener" data-soon>Amazon <span class="go">Write a review →</span></a>
       <a class="store" href="https://www.amazon.co.uk/dp/B0HTPDRD7S" target="_blank" rel="noopener" data-soon>Amazon UK <span class="go">Write a review →</span></a>
       <a class="store" href="PASTE-BARNES-AND-NOBLE-LINK-HERE" target="_blank" rel="noopener" data-soon>Barnes &amp; Noble <span class="go">Write a review →</span></a>
+    </div>
+
+    <div class="said">
+      <div>
+        <h3>What readers are saying</h3>
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Reader reviews">
+          <div class="empty-reviews" id="no-reviews">No reviews here yet. Yours could be the first!</div>
+          <div class="slides" id="slides" hidden aria-live="off"></div>
+          <div class="car-nav" id="car-nav" hidden>
+            <button type="button" id="car-prev" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" id="car-next" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            <span class="pos" id="car-pos"></span>
+          </div>
+        </div>
+      </div>
+      <div class="write">
+        <h3>Write a review here</h3>
+        <form id="review-form">
+          <fieldset class="rate">
+            <legend>Your rating</legend>
+            <div class="row"><input type="radio" name="rating" id="r5" value="5" required><label for="r5" title="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span class="sr-only">5 stars</span></label><input type="radio" name="rating" id="r4" value="4" required><label for="r4" title="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span class="sr-only">4 stars</span></label><input type="radio" name="rating" id="r3" value="3" required><label for="r3" title="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span class="sr-only">3 stars</span></label><input type="radio" name="rating" id="r2" value="2" required><label for="r2" title="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span class="sr-only">2 stars</span></label><input type="radio" name="rating" id="r1" value="1" required><label for="r1" title="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span class="sr-only">1 star</span></label></div>
+          </fieldset>
+          <label>Title of your review
+            <input type="text" id="rv-title" maxlength="80" required placeholder="e.g. A book that sings">
+          </label>
+          <label>Your review <span class="opt">(a few sentences: your favorite poem or feature?)</span>
+            <textarea id="rv-text" maxlength="500" required></textarea>
+          </label>
+          <label>Your name or initials <span class="opt">(optional)</span>
+            <input type="text" id="rv-name" maxlength="60" autocomplete="nickname">
+          </label>
+          <button class="btn" type="submit" id="rv-send">Send my review</button>
+          <p class="note">Reviews appear on this page once Tatianna has read them.</p>
+          <p class="msg" id="rv-msg" role="status"></p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -337,7 +408,7 @@ footer a{color:inherit}
   track.innerHTML = Array.from({ length: PAGES }, (_, i) =>
     `<figure><img src="assets/peek/page-${String(i + 1).padStart(2, '0')}.webp" width="660" height="990" loading="lazy" alt="Page ${i + 1} of the preview"></figure>`).join('') +
     `<div class="peek-end"><h3>Want to keep reading?</h3><p>The rest of the book is waiting for you, in print or with the interactive edition.</p>` +
-    `<div class="row"><a class="btn" href="https://forms.gle/Bjm1DikLNkYA3Qi56" target="_blank" rel="noopener">Buy the e-book</a></div></div>`;
+    `<div class="row"><a class="btn" href="#buy" id="peek-buy">Buy the book</a></div></div>`;
   const slides = [...track.children];
   // idx is the page being shown; buttons move it, swiping updates it when the swipe settles
   let idx = 0, settle, busy = 0;
@@ -364,6 +435,10 @@ footer a{color:inherit}
     track.scrollLeft = 0; idx = 0; label(); track.focus();
   });
   document.getElementById('peek-close').addEventListener('click', () => dlg.close());
+  document.getElementById('peek-buy').addEventListener('click', e => {
+    e.preventDefault(); dlg.close();
+    document.getElementById('buy').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   document.getElementById('peek-prev').addEventListener('click', () => go(current() - 1));
   document.getElementById('peek-next').addEventListener('click', () => go(current() + 1));
   document.addEventListener('keydown', e => {
@@ -372,6 +447,112 @@ footer a{color:inherit}
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // ============================================================
+  // READER REVIEWS
+  // Paste your review form's "formResponse" link and question codes,
+  // and the published CSV link of its "Approved" tab, between the quotes.
+  // ============================================================
+  const REVIEWS = {
+    formUrl: 'PASTE-REVIEW-FORM-RESPONSE-LINK-HERE',
+    fields: { rating: '', title: '', review: '', name: '' },
+    approvedCsvUrl: 'PASTE-APPROVED-REVIEWS-CSV-LINK-HERE'
+  };
+  const ready = u => u && !u.startsWith('PASTE-');
+  const escH = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const starSvg = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${on ? 'currentColor' : '#d6e1e6'}" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>`;
+
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  // the slow carousel
+  const slidesEl = document.getElementById('slides');
+  let ri = 0, timer = 0, paused = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showReview(i, smooth = true) {
+    const n = slidesEl.children.length; if (!n) return;
+    ri = (i + n) % n;
+    slidesEl.scrollTo({ left: ri * slidesEl.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    document.getElementById('car-pos').textContent = `${ri + 1} of ${n}`;
+  }
+  function autoplay() {
+    clearInterval(timer);
+    if (reduce || slidesEl.children.length < 2) return;
+    timer = setInterval(() => { if (!paused && !document.hidden) showReview(ri + 1); }, 7000);
+  }
+  async function loadReviews() {
+    if (!ready(REVIEWS.approvedCsvUrl)) return;
+    try {
+      const res = await fetch(REVIEWS.approvedCsvUrl);
+      if (!res.ok) return;
+      const rows = parseCsv(await res.text());
+      const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+      const col = k => head.findIndex(h => h.includes(k));
+      const [cr, ct, cv, cn] = [col('rating'), col('title'), col('review'), col('name')];
+      if (cv < 0) return;
+      const list = rows.filter(r => (r[cv] || '').trim());
+      if (!list.length) return;
+      slidesEl.innerHTML = list.map(r => {
+        const stars = Math.max(0, Math.min(5, parseInt(r[cr], 10) || 0));
+        return `<article class="review" aria-roledescription="slide">` +
+          `<div class="stars-show" role="img" aria-label="${stars} out of 5 stars">${[1, 2, 3, 4, 5].map(k => starSvg(k <= stars)).join('')}</div>` +
+          (r[ct] ? `<h4>${escH(r[ct])}</h4>` : '') +
+          `<p>${escH(r[cv])}</p>` +
+          `<span class="who">${r[cn] && r[cn].trim() ? '— ' + escH(r[cn].trim()) : 'A reader'}</span></article>`;
+      }).join('');
+      document.getElementById('no-reviews').hidden = true;
+      slidesEl.hidden = false;
+      document.getElementById('car-nav').hidden = list.length < 2;
+      showReview(0, false);
+      autoplay();
+    } catch {}
+  }
+  document.getElementById('car-prev').addEventListener('click', () => { showReview(ri - 1); autoplay(); });
+  document.getElementById('car-next').addEventListener('click', () => { showReview(ri + 1); autoplay(); });
+  const car = document.getElementById('carousel');
+  car.addEventListener('mouseenter', () => paused = true);
+  car.addEventListener('mouseleave', () => paused = false);
+  car.addEventListener('focusin', () => paused = true);
+  car.addEventListener('focusout', () => paused = false);
+  slidesEl.addEventListener('scroll', () => {
+    clearTimeout(slidesEl._t);
+    slidesEl._t = setTimeout(() => { ri = Math.round(slidesEl.scrollLeft / slidesEl.clientWidth); document.getElementById('car-pos').textContent = `${ri + 1} of ${slidesEl.children.length}`; }, 150);
+  }, { passive: true });
+  loadReviews();
+
+  // the review form
+  document.getElementById('review-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('rv-msg'), send = document.getElementById('rv-send');
+    const rating = (document.querySelector('input[name=rating]:checked') || {}).value;
+    if (!rating) { msg.textContent = 'Please choose a star rating.'; return; }
+    if (!ready(REVIEWS.formUrl) || !REVIEWS.fields.review) { msg.textContent = 'Reviews open very soon. Thank you for your patience!'; return; }
+    const f = REVIEWS.fields, body = new URLSearchParams();
+    body.set(f.rating, rating);
+    if (f.title) body.set(f.title, document.getElementById('rv-title').value.trim());
+    body.set(f.review, document.getElementById('rv-text').value.trim());
+    if (f.name) body.set(f.name, document.getElementById('rv-name').value.trim());
+    send.disabled = true; msg.textContent = 'Sending…';
+    try {
+      await fetch(REVIEWS.formUrl, { method: 'POST', mode: 'no-cors', body });
+      e.target.reset();
+      msg.textContent = 'Thank you so much! Your review will appear here once Tatianna has read it.';
+    } catch {
+      msg.textContent = 'That didn’t go through. Check your connection and try again.';
+    }
+    send.disabled = false;
+  });
 
   // Instagram's embed script turns the blockquote into the player.
   const s = document.createElement('script');
