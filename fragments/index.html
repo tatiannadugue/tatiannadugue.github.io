@@ -53,7 +53,7 @@ img{max-width:100%;height:auto;display:block}
     <p class="when">Celebrating the launch of <em>Fragments</em> at Poe Park in the Bronx · Friday, January 8, 2027 · 6–9 pm</p>
     <div class="acts">
       <span>You coming?</span>
-      <a class="rsvp" href="PASTE-RSVP-FORM-LINK-HERE" target="_blank" rel="noopener" data-placeholder="RSVPs open soon.">Yes!</a>
+      <a class="rsvp" href="https://forms.gle/V9SWg3SH8TRCNm55A" target="_blank" rel="noopener" data-placeholder="RSVPs open soon.">Yes!</a>
       <a href="assets/fragments-launch.ics" download>Add to calendar</a>
       <span>Can’t make it? It’ll be live-streamed on Instagram at <a href="https://www.instagram.com/yourgirlcreating/" target="_blank" rel="noopener">@yourgirlcreating</a></span>
     </div>
@@ -281,7 +281,7 @@ footer a{color:inherit}
 .peek .icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .peek-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .peek-track::-webkit-scrollbar{display:none}
-.peek-track>*{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:16px}
+.peek-track>*{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:16px}
 .peek-track img{max-height:100%;max-width:100%;width:auto;height:auto;background:#fff;box-shadow:0 10px 30px -12px rgba(5,60,80,.45)}
 .peek-end{flex-direction:column;text-align:center;gap:14px}
 .peek-end h3{margin:0;font:500 30px/1.15 "EB Garamond",Georgia,serif}
@@ -340,11 +340,14 @@ footer a{color:inherit}
     `<div class="row"><a class="btn" href="https://forms.gle/Bjm1DikLNkYA3Qi56" target="_blank" rel="noopener">Buy the e-book</a></div></div>`;
   const slides = [...track.children];
   // idx is the page being shown; buttons move it, swiping updates it when the swipe settles
-  let idx = 0, settle;
+  let idx = 0, settle, busy = 0;
   const current = () => idx;
   const go = i => {
     idx = Math.max(0, Math.min(slides.length - 1, i)); label();
+    clearTimeout(busy);
     track.scrollTo({ left: idx * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // quick taps can interrupt the glide: make sure it lands on the right page
+    busy = setTimeout(() => { busy = 0; if (Math.abs(track.scrollLeft - idx * track.clientWidth) > 2) track.scrollTo({ left: idx * track.clientWidth }); }, 450);
   };
   const label = () => {
     const i = idx;
@@ -354,7 +357,7 @@ footer a{color:inherit}
   };
   track.addEventListener('scroll', () => {
     clearTimeout(settle);
-    settle = setTimeout(() => { idx = Math.round(track.scrollLeft / track.clientWidth); label(); }, 140);
+    settle = setTimeout(() => { if (busy) return; idx = Math.round(track.scrollLeft / track.clientWidth); label(); }, 140);
   }, { passive: true });
   document.getElementById('peek-open').addEventListener('click', () => {
     dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
@@ -363,7 +366,8 @@ footer a{color:inherit}
   document.getElementById('peek-close').addEventListener('click', () => dlg.close());
   document.getElementById('peek-prev').addEventListener('click', () => go(current() - 1));
   document.getElementById('peek-next').addEventListener('click', () => go(current() + 1));
-  dlg.addEventListener('keydown', e => {
+  document.addEventListener('keydown', e => {
+    if (!dlg.open) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
   });
