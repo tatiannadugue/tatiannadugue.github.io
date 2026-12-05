@@ -208,18 +208,18 @@ body.locked .book{margin-left:0}
 @media (min-width:700px){.page-img.spread{width:min(920px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}}
 @media (min-width:901px){.page-img.spread{width:min(920px,calc(100vw - var(--toc-w) - 48px))}}
 .inline-art{height:1.45em;vertical-align:-.38em}
-#deep-threads .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,150px)}
+@media (min-width:561px){#deep-threads .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,150px)}}
 /* poems with a picture beside them get a little more width so long lines don't wrap */
 @media (min-width:901px){.book>.sec:has(.side-wrap){max-width:760px}}
 @media (max-width:560px){.side-wrap.side-top .art{order:-1;margin:0 auto 1.2em}}
 /* round 2 sizing */
 .inline-art{height:2.9em;vertical-align:middle}
-#for-my-girls .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,228px)}
-#hyperbole .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,209px)}
+@media (min-width:561px){#for-my-girls .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,228px)}}
+@media (min-width:561px){#hyperbole .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,209px)}}
 @media (max-width:560px){#for-my-girls .side-wrap .art{max-width:240px}#hyperbole .side-wrap .art{max-width:220px}}
 .art-after-tilt img{transform:rotate(31deg)}
 .art-after-tilt{padding:2em 0}
-#deep-threads .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,172px)}
+@media (min-width:561px){#deep-threads .side-wrap{grid-template-columns:minmax(0,1fr) minmax(0,172px)}}
 @media (max-width:560px){#deep-threads .side-wrap .art{max-width:230px}}
 
 /* [english]: zebra with the title over its neck; brackets that can be taken away */
@@ -230,3 +230,17 @@ body.locked .book{margin-left:0}
 .br-fading .br,.br-fading .sic-note{opacity:0}
 .no-br .br,.no-br .sic-note,.no-br .lines .gap:last-of-type{display:none}
 .br-tools{display:flex;justify-content:flex-end;margin-top:1.1em}
+
+/* Ranchers y poetas translation */
+.fade-in{animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* phones: Deep Threads keeps every line whole (the script shrinks the type to fit) */
+.lines.fit .ln{white-space:nowrap}
+
+/* phones: the For my girl(s) drawing drifts down beside the poem */
+@media (max-width:560px){
+  #for-my-girls .side-wrap{display:block;position:relative}
+  #for-my-girls .side-wrap .art{position:absolute;top:0;right:-6px;width:118px;max-width:none;margin:0;order:0;opacity:.5;pointer-events:none;z-index:0;will-change:transform}
+  #for-my-girls .side-wrap .lines{position:relative;z-index:1}
+}

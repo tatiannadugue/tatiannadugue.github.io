@@ -179,18 +179,42 @@
     const len = inp.value.length;
     inp.style.width = len ? `calc(${Math.max(base * .62, len * .5 + 1)}em)` : '';
   }
+  // Walk a fragment's lines: fixed words go to onText, each blank to onBlank.
+  function walkLines(sec, onText, onBlank) {
+    return $$('.lines > .ln', sec).map(ln => {
+      const parts = [];
+      const walk = n => {
+        if (n.nodeType === 3) parts.push(onText(n.textContent));
+        else if (n.matches?.('input.blank')) parts.push(onBlank(n));
+        else n.childNodes.forEach(walk);
+      };
+      ln.childNodes.forEach(walk);
+      return parts;
+    });
+  }
+  const tidy = s => s.replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
   function filledText(sec) {
     // The fragment's words with the reader's own words in place of the blanks.
-    const lines = $$('.lines > .ln', sec).map(ln => {
-      let out = '';
-      ln.childNodes.forEach(n => {
-        if (n.nodeType === 3) out += n.textContent;
-        else if (n.matches?.('input.blank')) out += ' ' + (n.value.trim() || '____') + ' ';
-        else out += n.textContent;
-      });
-      return out.replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
-    });
-    return lines.join('\n');
+    return walkLines(sec, t => t, b => ' ' + (b.value.trim() || '____') + ' ')
+      .map(p => tidy(p.join(''))).join('\n');
+  }
+  // Show a shared response with the reader's own words in bold, by matching it
+  // against the fragment's fixed words.
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function boldResponse(sec, text) {
+    const BL = '\u0000';
+    const tpl = walkLines(sec, t => t, () => ' ' + BL + ' ').map(p => tidy(p.join('')));
+    const got = text.replace(/\r/g, '').split('\n');
+    if (got.length !== tpl.length) return esc(text).replace(/\n/g, '<br>');
+    return tpl.map((line, i) => {
+      const bits = line.split(BL);
+      const re = new RegExp('^' + bits.map(b => reEsc(b).replace(/ /g, '\\s*')).join('(.*?)') + '$');
+      const m = got[i].trim().match(re);
+      if (!m) return esc(got[i]);
+      return bits.map((b, k) => esc(b) + (k < bits.length - 1
+        ? (m[k + 1].trim() && m[k + 1].trim() !== '____' ? `<strong>${esc(m[k + 1].trim())}</strong>` : esc(m[k + 1]))
+        : '')).join('').replace(/\s+/g, ' ');
+    }).join('<br>');
   }
   function setupBlanks() {
     for (const inp of $$('input.blank', book)) {
@@ -301,7 +325,7 @@
     try {
       const list = (await getApproved()).filter(r => r.fragment === sec.dataset.title);
       box.innerHTML = list.length
-        ? list.map(r => `<p>${esc(r.words).replace(/\n/g, '<br>')}<span>${r.name ? '— ' + esc(r.name) : 'A reader'}</span></p>`).join('')
+        ? list.map(r => `<p>${boldResponse(sec, r.words)}<span>${r.name ? '— ' + esc(r.name) : 'A reader'}</span></p>`).join('')
         : '<p class="none">No one has shared words here yet. Yours could be the first.</p>';
     } catch {
       box.innerHTML = '<p class="none">Other readers’ words couldn’t load right now.</p>';
@@ -398,6 +422,63 @@
     });
   }
 
+  // ---------- Ranchers y poetas: English translation ----------
+  function setupTranslation() {
+    const sec = $('#ranchers-y-poetas'), btn = $('#tr-toggle');
+    if (!sec || !btn) return;
+    const tr = $('.translation', sec), orig = sec.querySelector(':scope > .lines');
+    const title = $('.poem-title', sec), origTitle = title.innerHTML, trTitle = $('.tr-title', tr).innerHTML;
+    $('.tr-title', tr).remove();
+    orig.after(tr);
+    btn.addEventListener('click', () => {
+      const show = tr.hidden;
+      tr.hidden = !show; orig.hidden = show;
+      title.innerHTML = show ? trTitle : origTitle;
+      btn.textContent = show ? 'Read the original' : 'Read the English translation';
+      btn.setAttribute('aria-pressed', String(show));
+      (show ? tr : orig).classList.add('fade-in');
+      setTimeout(() => (show ? tr : orig).classList.remove('fade-in'), 500);
+    });
+  }
+
+  // ---------- phones: keep Deep Threads' lines whole ----------
+  function setupFitLines() {
+    const fit = () => {
+      for (const id of ['deep-threads']) {
+        const lines = $(`#${id} .lines`); if (!lines) continue;
+        lines.style.fontSize = '';
+        lines.classList.remove('fit');
+        if (!isNarrow()) continue;
+        lines.classList.add('fit');                      // no wrapping while we measure
+        const widest = Math.max(...$$('.ln', lines).map(l => l.scrollWidth));
+        const room = lines.clientWidth;
+        if (widest > room) lines.style.fontSize = (100 * room / widest * .98).toFixed(1) + '%';
+      }
+    };
+    fit();
+    addEventListener('resize', fit);
+    document.fonts?.ready.then(fit);
+  }
+
+  // ---------- phones: the For my girl(s) drawing drifts down through the poem ----------
+  function setupDrift() {
+    const wrap = $('#for-my-girls .side-wrap'), fig = wrap && $('.art', wrap);
+    if (!fig) return;
+    let raf = 0;
+    const place = () => {
+      raf = 0;
+      if (!matchMedia('(max-width: 560px)').matches) { fig.style.transform = ''; return; }
+      const r = wrap.getBoundingClientRect(), vh = innerHeight;
+      const room = Math.max(0, r.height - fig.offsetHeight);
+      const p = Math.min(1, Math.max(0, (vh * .75 - r.top) / (r.height)));
+      fig.style.transform = `translateY(${(p * room).toFixed(1)}px)`;
+    };
+    const tick = () => { if (!raf) raf = requestAnimationFrame(place); };
+    addEventListener('scroll', tick, { passive: true });
+    addEventListener('resize', tick);
+    place();
+  }
+
   // ---------- text size ----------
   function setupTextSize() {
     let step = store.get('size', 0);
@@ -423,6 +504,9 @@
     setupReel();
     setupLeaves();
     setupBrackets();
+    setupTranslation();
+    setupFitLines();
+    setupDrift();
     setupTextSize();
     watchPosition();
 
