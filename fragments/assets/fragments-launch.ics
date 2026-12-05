@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tatianna Dugue//Fragments launch//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:fragments-launch-20270108@tatiannadugue.github.io
+DTSTAMP:20261205T000000Z
+DTSTART:20270108T230000Z
+DTEND:20270109T020000Z
+SUMMARY:Fragments book launch at Poe Park
+LOCATION:Poe Park\, Bronx\, NY
+DESCRIPTION:Celebrate the launch of Fragments: A Poetry Anthology by Tatianna Dugué. Live-streamed on Instagram @yourgirlcreating. https://tatiannadugue.github.io/fragments/
+URL:https://tatiannadugue.github.io/fragments/
+END:VEVENT
+END:VCALENDAR
