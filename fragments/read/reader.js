@@ -181,7 +181,8 @@
   }
   // Walk a fragment's lines: fixed words go to onText, each blank to onBlank.
   function walkLines(sec, onText, onBlank) {
-    return $$('.lines > .ln', sec).map(ln => {
+    // only the fragment itself: not the hidden easter egg (Fragment #7)
+    return $$('.lines > .ln', sec).filter(ln => !ln.closest('.easter')).map(ln => {
       const parts = [];
       const walk = n => {
         if (n.nodeType === 3) parts.push(onText(n.textContent));
@@ -204,7 +205,8 @@
   function boldResponse(sec, text) {
     const BL = '\u0000';
     const tpl = walkLines(sec, t => t, () => ' ' + BL + ' ').map(p => tidy(p.join('')));
-    const got = text.replace(/\r/g, '').split('\n');
+    let got = text.replace(/\r/g, '').split('\n');
+    if (got.length > tpl.length) got = got.slice(0, tpl.length);   // older responses with extra lines
     if (got.length !== tpl.length) return esc(text).replace(/\n/g, '<br>');
     return tpl.map((line, i) => {
       const bits = line.split(BL);
