@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragments: A Poetry Anthology by Tatianna Dugué</title>
+<meta name="description" content="Fragments, the first poetry book by Tatianna Dugué. Get the paperback or the digital edition with live readings and an interactive reader.">
+<meta property="og:title" content="Fragments: A Poetry Anthology by Tatianna Dugué">
+<meta property="og:description" content="Poems on motherhood and the feminine, sapphic love, the universe, aging and consumption.">
+<meta property="og:image" content="https://tatiannadugue.github.io/fragments/assets/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, quiet, a poet's own shelf — confident but unfussy.
+   IDEA: the book laid on Tatianna's light-blue desk, the cover doing the talking.
+   PICTURE: the real cover, framed like a print, large in the first screen.
+   COLOUR and TYPE: her site's sky blue #94d6f2 field, deep teal #076891 for actions; EB Garamond for the book, Lato for everything else.
+   LAYOUT: nav, cover + buy panel, what's inside, the performance, about the author, footer. */
+:root{color-scheme:light;--sky:#94d6f2;--sky-soft:#c9ebf9;--teal:#076891;--teal-dark:#05506f;--ink:#1f2a30;--muted:#3e5560;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal-dark)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.serif{font-family:"EB Garamond",Georgia,serif}
+:focus-visible{outline:3px solid var(--teal-dark);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--sky);border-bottom:1px solid rgba(7,104,145,.25)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:"EB Garamond",Georgia,serif;font-size:22px;color:var(--teal-dark);text-decoration:none;padding:6px 0}
+.nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--teal-dark);font-weight:700;font-size:15px}
+.nav ul a:hover{background:var(--teal);color:#fff}
+</style>
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="https://tatiannadugue.github.io/">Tatianna Dugué</a>
+    <ul>
+      <li><a href="https://tatiannadugue.github.io/">Home</a></li>
+      <li><a href="https://tatiannadugue.github.io/PersonalProjects.html">Your Girl Creating!</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{padding:clamp(32px,6vw,80px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cover{background:var(--paper);padding:14px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 24px 48px -18px rgba(5,80,111,.55);transform:rotate(-1.2deg);max-width:440px;justify-self:center}
+.hero h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(44px,7vw,76px);line-height:1;margin:0 0 6px;color:var(--ink)}
+.hero .sub{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:clamp(20px,2.4vw,25px);margin:0 0 22px;color:var(--muted)}
+.blurb{margin:0 0 26px;max-width:58ch}
+.buy{display:grid;gap:14px}
+.option{background:var(--paper);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.option h2{font-size:18px;margin:0;font-weight:700}
+.option p{margin:0;font-size:15px;color:var(--muted);grid-column:1}
+.price{font-family:"EB Garamond",Georgia,serif;font-size:30px;line-height:1;color:var(--teal-dark);grid-row:1/3;grid-column:2;text-align:right}
+.btn{grid-column:1/-1;margin-top:8px;display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--teal-dark)}
+.btn.alt{background:transparent;color:var(--teal-dark);border:2px solid var(--teal)}
+.btn.alt:hover{background:var(--teal);color:#fff}
+.todo{grid-column:1/-1;font-size:13px;color:var(--muted);margin:2px 0 0}
+.btn.soon{opacity:.55;cursor:default;pointer-events:none}
+.have{margin:16px 0 0;font-size:15px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cover{max-width:300px}.hero h1,.hero .sub{text-align:center}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <img class="cover" src="assets/cover.jpg" width="1000" height="1337" alt="The cover of Fragments: A Poetry Anthology by Tatianna Dugué. Two face silhouettes, one at each top corner, look toward the scattered letters of the title.">
+    <div>
+      <h1>Fragments</h1>
+      <p class="sub">A Poetry Anthology by Tatianna Dugué</p>
+      <p class="blurb">Ten years in the making, <em>Fragments</em> alternates between short fragments and complete poems, inviting you to fill in the blanks with your own memories. Its poems search for connection to the aging self, to others and to the universe, moving through motherhood and the feminine, sapphic love, aging and consumption.</p>
+      <div class="buy">
+        <div class="option">
+          <h2>Digital edition</h2>
+          <p>The PDF, plus the interactive edition online: live readings of selected poems and a table of contents that takes you straight to your favorites.</p>
+          <span class="price">$15</span>
+          <!-- ============================================================
+               GOOGLE FORM LINK (e-book purchase form)
+               Replace PASTE-GOOGLE-FORM-LINK-HERE with your form's link.
+               Keep the quotation marks around it.
+               ============================================================ -->
+          <a class="btn" href="https://forms.gle/Bjm1DikLNkYA3Qi56" target="_blank" rel="noopener" data-placeholder="The e-book order form opens soon.">Buy the e-book</a>
+        </div>
+        <div class="option">
+          <h2>Paperback</h2>
+          <p>The printed book, ordered through IngramSpark.</p>
+          <span class="price">$25</span>
+          <!-- ============================================================
+               INGRAMSPARK LINK (paperback)
+               Replace PASTE-INGRAMSPARK-LINK-HERE with your IngramSpark link.
+               Keep the quotation marks around it.
+               ============================================================ -->
+          <a class="btn alt" href="PASTE-INGRAMSPARK-LINK-HERE" target="_blank" rel="noopener" data-placeholder="The paperback link is coming soon.">Order the paperback</a>
+        </div>
+      </div>
+      <p class="have">Already have the e-book? <a href="read/">Open the interactive edition</a></p>
+    </div>
+  </div>
+</header>
+
+<style>
+.band{background:var(--paper);padding:clamp(40px,6vw,80px) 0}
+.band h2.sec{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 28px}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.inside div{border-top:3px solid var(--sky);padding-top:16px}
+.inside h3{margin:10px 0 6px;font-size:18px}
+.inside p{margin:0;color:var(--muted);font-size:16px}
+.inside svg{width:30px;height:30px;color:var(--teal)}
+@media (max-width:760px){.inside{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" aria-labelledby="inside-h">
+  <div class="wrap">
+    <h2 class="sec" id="inside-h">Inside the digital edition</h2>
+    <div class="inside">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>
+        <h3>Hear the poems</h3>
+        <p>Tatianna reads “Belly to Belly,” “Deep Threads” and “Retrograde” aloud, right beside the words.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+        <h3>Write in the blanks</h3>
+        <p>Write your own words into the fragments. They stay saved on your device for when you return, or can be shared with others!</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        <h3>Jump to any poem</h3>
+        <p>A table of contents stays beside the book, on a laptop or a phone, so a favorite poem is one tap away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.watch{padding:clamp(40px,6vw,80px) 0}
+.watch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.watch p{margin:0 0 12px;max-width:46ch}
+.reel{max-width:420px;width:100%;justify-self:center}
+.reel .instagram-media{min-width:0!important;width:100%!important;margin:0!important;border-radius:12px!important}
+.reel-fallback{display:block;background:var(--paper);border-radius:12px;padding:22px;text-decoration:none;color:var(--ink)}
+@media (max-width:760px){.watch .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="watch" aria-labelledby="watch-h">
+  <div class="wrap">
+    <div>
+      <h2 class="sec serif" id="watch-h" style="font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 18px">Watch: “99¢ Store Universe”</h2>
+      <p><em>“At five, I wanted to create the universe…”</em></p>
+      <p>Watch me perform “99¢ Store Universe” at the <a href="https://www.exposedbrickliterarymagazine.com/product-page/issue-seven-creation-physical" target="_blank" rel="noopener">Exposed Brick Literary Magazine</a> launch party from January 2026.</p>
+    </div>
+    <div class="reel">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DT8kLY5katM/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+        <a class="reel-fallback" href="https://www.instagram.com/reel/DT8kLY5katM/" target="_blank" rel="noopener">Watch “99¢ Store Universe” on Instagram</a>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+.author .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,64px);align-items:center}
+.author img{border:12px solid var(--paper);box-shadow:0 20px 40px -20px rgba(5,80,111,.5)}
+.author p{margin:0 0 14px;max-width:56ch}
+@media (max-width:760px){.author .wrap{grid-template-columns:minmax(0,1fr)}.author img{max-width:360px}}
+</style>
+<section class="band author" aria-labelledby="about-h">
+  <div class="wrap">
+    <img src="assets/author.jpg" width="1000" height="994" loading="lazy" alt="Tatianna sitting cross-legged on a sailboat deck in the sun, writing in a notebook">
+    <div>
+      <h2 class="sec" id="about-h">About the author</h2>
+      <p>Tatianna Dugué is a Haitian-American queer spiritual poet. When she’s not writing out her ineffable feelings, she is helping others treat theirs as a therapist. <em>Fragments</em> is her first poetry book.</p>
+      <p>Find more of her music, art and poetry at <a href="https://tatiannadugue.github.io/PersonalProjects.html">Your Girl Creating!</a> and on Instagram at <a href="https://www.instagram.com/yourgirlcreating/" target="_blank" rel="noopener">@yourgirlcreating</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:28px 0 36px;font-size:14px;color:var(--teal-dark)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:inherit}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© Tatianna Dugué · <em>Fragments</em> · ISBN 979-8-9825491-0-5</span>
+    <span><a href="https://tatiannadugue.github.io/">Home</a> · <a href="https://tatiannadugue.github.io/PersonalProjects.html">Your Girl Creating!</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  // Until a real link is pasted in, the button says "coming soon" instead of
+  // leading to a missing page.
+  for (const a of document.querySelectorAll('a[data-placeholder]')) {
+    if (a.getAttribute('href').startsWith('PASTE-')) {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      a.classList.add('soon');
+      const note = document.createElement('p');
+      note.className = 'todo';
+      note.textContent = a.dataset.placeholder;
+      a.after(note);
+    }
+  }
+  // Instagram's embed script turns the blockquote into the player.
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.instagram.com/embed.js';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

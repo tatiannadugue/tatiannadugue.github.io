@@ -18,17 +18,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com">
  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 
+  <style>
+    /* Header with a way back home. It sticks to the top as you scroll and
+       takes up its own space, so it never covers the page on a phone. */
+    .pp_header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px 24px;
+      background-color: var(--pop-color2);
+      padding: 10px 5%;
+    }
+    .pp_header h1 {
+      margin: 0; padding: 0; text-align: left;
+      color: var(--pop-color);
+      font-size: clamp(26px, 5vw, 46px);
+    }
+    .pp_nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pp_nav a {
+      display: inline-block; padding: 8px 14px; border-radius: 999px;
+      background: white; color: var(--pop-color);
+      font-family: var(--main-font); font-weight: 700; font-size: 16px;
+    }
+    .pp_nav a:hover { background: var(--pop-color); color: white; }
+    .page-container { top: 0; padding-top: 30px; }
+
+    /* Photos and video resize to fit any screen without stretching. */
+    .description_section img, .description_section video {
+      max-width: 100%; height: auto;
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="row  page_header">
-      <div class="col-md-4"></div>
-      <div class="col-md-6">
-        <h1>Personal Interests</h1>
-      </div>
-      <div class="col"></div>
-    </div>
+    <header class="pp_header">
+      <nav class="pp_nav" aria-label="Site">
+        <a href="index.html">&larr; Home</a>
+        <a href="fragments/">Fragments</a>
+      </nav>
+      <h1>Personal Interests</h1>
+    </header>
 
   <div class="container-fluid page-container">
 
@@ -48,7 +76,7 @@
         &nbsp;
       </div>
       <div class="col-md-6">  
-             <img src="img/post_crypt.jpg" class="body_images_horizontal" alt="Tatianna performing at Post Crypt" width="300" height="700" style="width:100%">
+             <img src="img/post_crypt.jpg" class="body_images_horizontal" alt="Tatianna playing guitar and singing on stage at Post Crypt" style="width:100%; height:auto;">
         
       </div>
       <div class="col"></div>
@@ -70,8 +98,8 @@
         <div class="col-md-4"> </div>
         <div class="col-md-6">
           
-        <video controls="controls" width="800" height="600" name="Post Crypt Performance">
-             <source src="img/Post_crypt_vid.mov">
+        <video controls playsinline preload="metadata" style="width:100%; max-width:800px; height:auto;" aria-label="Post Crypt performance video">
+             <source src="img/Post_crypt_vid.mov" type="video/mp4">
         </video>
           <p class="image_caption">Tatianna performing an original called "Cupid's Bluff" to a crowd.</p>
 
@@ -87,9 +115,9 @@
       <div class="col-md-6">
 
           <p> I use my poetry for self-exploration and often my identity as a queer spiritual woman colors my poems brilliantly sapphic, metaphysical, and romantic. Additionally, my identity as a musician influences my poems to be melodious in which I hope to present not just a story but a song or a tune for my reader to intrinsically hum in their head.</p>
-          <p> My first poetry book *ever* is coming out in December called <b>Fragments: A Poetry Anthology</b>. Follow my instagram page <a href = "https://www.instagram.com/yourgirlcreating/?hl=en"> @yourgirlcreating for the latest updates</a> and how to buy a digital or physical copy! </p>
+          <p> My first poetry book *ever* is here: <b><a href="fragments/">Fragments: A Poetry Anthology</a></b>! Visit the <a href="fragments/">Fragments page</a> to get a digital or physical copy, and follow my instagram page <a href = "https://www.instagram.com/yourgirlcreating/?hl=en">@yourgirlcreating</a> for the latest updates. </p>
         
-          <img src="img/sim_poem.jpg" class="body_images_horizontal" alt="Published Poem with Irrelevant Press called "We're Living in a Simulation, she said">
+          <img src="img/sim_poem.jpg" class="body_images_horizontal" alt="Published poem with Irrelevant Press called &quot;We're Living in a Simulation, she said&quot;">
           <p class="image_caption"> If you would like to support my work and other amazing poets you can purchase this poetry anthology I am in <a href =http://www.irrelevantpress.com/store/relevant-poetry-by-irrelevant-press target="_blank">here</a>. </p> &nbsp;&nbsp;
                                  
                                                                                                                          <!-- Slideshow container -->
