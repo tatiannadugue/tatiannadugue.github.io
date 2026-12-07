@@ -301,7 +301,7 @@ legend{font-size:15px;font-weight:700;padding:0;margin-bottom:8px}
   function startPay(o) {
     $('#pay-amt').textContent = '$' + o.amount;
     $('#order-no').textContent = o.id;
-    const note = `Fragments ${o.id}`;
+    const note = o.id;
     const link = $('#pay-link'), how = $('#how');
     link.hidden = false;
     if (o.method === 'Venmo') {
