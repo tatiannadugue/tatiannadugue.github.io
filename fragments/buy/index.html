@@ -62,13 +62,13 @@ h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.1
     <aside class="side">
       <img src="../assets/cover.jpg" width="1000" height="1337" alt="The cover of Fragments: A Poetry Anthology by Tatianna Dugué">
       <div>
-        <h1>The digital edition</h1>
+        <h1>The digital interactive edition</h1>
         <p class="by"><em>Fragments</em> by Tatianna Dugué</p>
       </div>
       <ul>
-        <li>The full book as a PDF to keep</li>
-        <li>The interactive edition online, with live readings of selected poems</li>
-        <li>Fill-in fragments, hidden easter eggs and a contents that jumps to any poem</li>
+        <li>The full book as a PDF for you to keep</li>
+        <li>The interactive edition online, with audio recordings of select poems</li>
+        <li>Fill-in fragments alongside others, explore hidden easter eggs and have a handy table of contents to jump to any poem</li>
       </ul>
     </aside>
 
@@ -132,12 +132,12 @@ legend{font-size:15px;font-weight:700;padding:0;margin-bottom:8px}
       <!-- STEP 1 -->
       <div id="step1">
         <h2>Your details</h2>
-        <p class="lead">So I can match your payment and make sure your copy reaches you.</p>
+        <p class="lead">This will allow me to match your payment and make sure your copy reaches you!</p>
         <form id="details" novalidate>
           <label>Your name
             <input type="text" id="name" autocomplete="name" required>
           </label>
-          <label>Your email <span class="opt">(I’ll only use it about your order)</span>
+          <label>Your email <span class="opt">(This will only be used about your order)</span>
             <input type="email" id="email" autocomplete="email" required>
           </label>
           <fieldset>
@@ -148,7 +148,7 @@ legend{font-size:15px;font-weight:700;padding:0;margin-bottom:8px}
               <label class="choice" data-zelle><input type="radio" name="method" value="Zelle"><span>Zelle</span></label>
             </div>
           </fieldset>
-          <label>The name or username you’ll pay from <span class="opt">(if it’s different from your name)</span>
+          <label>The name or username you’ll pay from <span class="opt">(If it’s different from your name)</span>
             <input type="text" id="from" autocomplete="off">
           </label>
           <fieldset>
@@ -190,22 +190,22 @@ legend{font-size:15px;font-weight:700;padding:0;margin-bottom:8px}
       <!-- STEP 3 -->
       <div id="step3" hidden>
         <h2>Thank you, <span id="thanks-name"></span>!</h2>
-        <p class="lead">Thank you so much for supporting my work. It truly means a lot.</p>
+        <p class="lead">Thank you so much for supporting my work! It truly means the world to me.</p>
         <div class="done-box">
           <figure class="thanks-video">
             <video id="thanks-video" controls playsinline preload="none" poster="../assets/thank-you.jpg" aria-label="A thank-you message from Tatianna">
               <source src="../assets/thank-you.mp4" type="video/mp4">
             </video>
-            <figcaption>A little thank-you from me</figcaption>
+            <figcaption>A little thank-you from me <3 </figcaption>
           </figure>
-          <a class="btn big" href="../read/">Open the interactive edition</a>
+          <a class="btn big" href="../read/">Enter the interactive edition</a>
           <a class="btn big ghost" id="pdf-link" href="#" target="_blank" rel="noopener">Download the PDF</a>
           <div class="pw">
             <span>Your password for other devices:</span>
             <code id="pw"></code>
             <button type="button" id="copy-pw">Copy</button>
           </div>
-          <p class="small">This browser is already signed in to the interactive edition. The password is also printed in your PDF. Save this page’s links somewhere safe; I’ll also match your order number <span class="order-no" id="order-no-3"></span> to your payment.</p>
+          <p class="small">This browser is already signed in to the interactive edition. The password is also printed in your PDF. Save this page’s links somewhere you'll remember; I’ll also be matching your order number <span class="order-no" id="order-no-3"></span> to your payment.</p>
           <p class="small"><button class="restart" type="button" id="restart">Buy another copy</button></p>
         </div>
       </div>
