@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the digital edition of Fragments</title>
+<meta name="description" content="Buy the digital edition of Fragments by Tatianna Dugué: the PDF plus the interactive edition with live readings.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and calm, like handing a friend a book across a table.
+   IDEA: a three-step card on Tatianna's sky-blue desk: your details, pay, your book.
+   PICTURE: the cover beside the steps; the step you're on is the only thing asking for attention.
+   COLOUR and TYPE: her site's sky blue field, white cards, deep teal for actions; EB Garamond headings, Lato for the form.
+   LAYOUT: cover and what's included on the left, the checkout card on the right; stacked on phones. */
+:root{color-scheme:light;--sky:#94d6f2;--sky-soft:#e4f5fc;--teal:#076891;--teal-dark:#05506f;--ink:#1f2a30;--muted:#3e5560;--paper:#fff;--line:#c5dde7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal-dark)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.1}
+:focus-visible{outline:3px solid var(--teal-dark);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--sky);border-bottom:1px solid rgba(7,104,145,.25)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:"EB Garamond",Georgia,serif;font-size:22px;color:var(--teal-dark);text-decoration:none}
+.nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--teal-dark);font-weight:700;font-size:15px}
+.nav ul a:hover{background:var(--teal);color:#fff}
+</style>
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="https://tatiannadugue.github.io/">Tatianna Dugué</a>
+    <ul>
+      <li><a href="../">← Fragments</a></li>
+      <li><a href="https://tatiannadugue.github.io/">Home</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.page{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
+.page .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+.side img{width:100%;max-width:300px;height:auto;display:block;background:#fff;padding:10px;box-shadow:0 20px 40px -18px rgba(5,80,111,.55);transform:rotate(-1.2deg)}
+.side h1{font-size:clamp(34px,5vw,48px);margin:26px 0 6px}
+.side .by{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:20px;color:var(--muted);margin:0 0 14px}
+.side ul{margin:0;padding-left:1.1em;color:var(--ink)}
+.side li{margin:0 0 6px}
+@media (max-width:820px){.page .wrap{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}.side h1{margin-top:0;font-size:32px}.side ul{grid-column:1/-1}}
+</style>
+<main class="page">
+  <div class="wrap">
+    <aside class="side">
+      <img src="../assets/cover.jpg" width="1000" height="1337" alt="The cover of Fragments: A Poetry Anthology by Tatianna Dugué">
+      <div>
+        <h1>The digital edition</h1>
+        <p class="by"><em>Fragments</em> by Tatianna Dugué</p>
+      </div>
+      <ul>
+        <li>The full book as a PDF to keep</li>
+        <li>The interactive edition online, with live readings of selected poems</li>
+        <li>Fill-in fragments, hidden easter eggs and a contents that jumps to any poem</li>
+      </ul>
+    </aside>
+
+<style>
+.card{background:var(--paper);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 50px -30px rgba(5,80,111,.5)}
+.steps{list-style:none;display:flex;gap:6px;margin:0 0 22px;padding:0;font-size:14px;font-weight:700;color:#7d97a2;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li+li::before{content:"";width:18px;height:2px;background:#cfe2ea;margin-right:4px}
+.steps .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;border:2px solid currentColor;font-size:13px}
+.steps li.on{color:var(--teal-dark)}
+.steps li.on .n{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps li.done{color:var(--teal)}
+.card h2{font-size:30px;margin:0 0 6px}
+.card .lead{margin:0 0 20px;color:var(--muted)}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:15px;font-weight:700}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=number]{font:16px Lato,sans-serif;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;width:100%}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:15px;font-weight:700;padding:0;margin-bottom:8px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:72px;padding:0 18px;border:2px solid var(--line);border-radius:12px;font-weight:700;color:var(--teal-dark);cursor:pointer;background:#fff}
+.choice input:checked+span{border-color:var(--teal);background:var(--sky-soft)}
+.choice input:focus-visible+span{outline:3px solid var(--teal-dark);outline-offset:2px}
+.other{display:flex;align-items:center;gap:8px;margin-top:10px}
+.other input{width:130px}
+.give{margin:10px 0 0;font-size:14px;color:var(--muted);background:var(--sky-soft);border-radius:12px;padding:12px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;font:700 16px Lato,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal-dark)}
+.btn.ghost:hover{background:var(--sky-soft)}
+.btn.big{width:100%;font-size:18px;min-height:58px}
+.err{margin:0;color:#9a3412;font-size:14px;min-height:1.2em}
+.small{font-size:14px;color:var(--muted);margin:0}
+.order-no{display:inline-block;font-weight:700;color:var(--teal-dark);background:var(--sky-soft);border-radius:8px;padding:2px 8px}
+.paybox{display:grid;gap:14px}
+.how{margin:0;padding:14px 16px;border:1px dashed var(--teal);border-radius:12px;font-size:15px}
+.how ol{margin:6px 0 0;padding-left:1.2em}
+.back{display:none;padding:14px 16px;border-radius:12px;background:#fff7e0;border:1px solid #f0d58a;font-weight:700}
+.back.show{display:block;animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.done-box{display:grid;gap:14px}
+.pw{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--sky-soft);border-radius:12px;padding:12px 16px}
+.pw code{font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--ink)}
+.pw button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal-dark);font-weight:700;cursor:pointer}
+.thanks-video{margin:0 0 4px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.thanks-video video{width:min(300px,100%);aspect-ratio:9/16;height:auto;border-radius:16px;background:#0d2630;box-shadow:0 18px 40px -20px rgba(5,60,80,.6)}
+.thanks-video figcaption{font-size:14px;color:var(--muted)}
+.restart{background:none;border:0;padding:0;color:var(--teal-dark);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+</style>
+    <section class="card" aria-live="polite">
+      <ol class="steps" aria-label="Checkout steps">
+        <li data-s="1"><span class="n">1</span>Your details</li>
+        <li data-s="2"><span class="n">2</span>Pay</li>
+        <li data-s="3"><span class="n">3</span>Your book</li>
+      </ol>
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <h2>Your details</h2>
+        <p class="lead">So I can match your payment and make sure your copy reaches you.</p>
+        <form id="details" novalidate>
+          <label>Your name
+            <input type="text" id="name" autocomplete="name" required>
+          </label>
+          <label>Your email <span class="opt">(I’ll only use it about your order)</span>
+            <input type="email" id="email" autocomplete="email" required>
+          </label>
+          <fieldset>
+            <legend>Pay with</legend>
+            <div class="choices" id="methods">
+              <label class="choice"><input type="radio" name="method" value="Venmo" checked><span>Venmo</span></label>
+              <label class="choice"><input type="radio" name="method" value="PayPal"><span>PayPal</span></label>
+              <label class="choice" data-zelle><input type="radio" name="method" value="Zelle"><span>Zelle</span></label>
+            </div>
+          </fieldset>
+          <label>The name or username you’ll pay from <span class="opt">(if it’s different from your name)</span>
+            <input type="text" id="from" autocomplete="off">
+          </label>
+          <fieldset>
+            <legend>Amount</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="amt" value="15" checked><span>$15</span></label>
+              <label class="choice"><input type="radio" name="amt" value="20"><span>$20</span></label>
+              <label class="choice"><input type="radio" name="amt" value="25"><span>$25</span></label>
+              <label class="choice"><input type="radio" name="amt" value="other"><span>Other</span></label>
+            </div>
+            <div class="other" id="other-wrap" hidden>
+              <span aria-hidden="true">$</span>
+              <input type="number" id="other" min="15" step="1" inputmode="numeric" aria-label="Your amount in dollars, $15 or more">
+            </div>
+            <p class="give">The digital edition is <strong>$15</strong>. You’re always welcome to give more: to support the project, to say thank you if you really enjoy the interactive edition, or to help make <em>Fragments</em> more accessible for the next reader.</p>
+          </fieldset>
+          <p class="err" id="err1" role="alert"></p>
+          <button class="btn big" type="submit">Continue to payment</button>
+        </form>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" hidden>
+        <h2>Pay <span id="pay-amt">$15</span></h2>
+        <p class="lead">Your order number is <span class="order-no" id="order-no"></span>. Please put it in the payment note.</p>
+        <div class="paybox">
+          <p class="back" id="welcome-back" role="status">Welcome back! Did your payment go through?</p>
+          <a class="btn big" id="pay-link" href="#" target="_blank" rel="noopener">Pay with Venmo</a>
+          <div class="how" id="how"></div>
+          <p class="small"><strong>Keep this page open.</strong> Your payment opens in a new tab or in the app. When you’re done, come back here.</p>
+          <div class="row">
+            <button class="btn" type="button" id="paid">I’ve paid</button>
+            <button class="btn ghost" type="button" id="change">Change payment method</button>
+          </div>
+          <p class="small">Having trouble paying? Email me at <a id="help-mail" href="#"></a> and we’ll figure it out together.</p>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step3" hidden>
+        <h2>Thank you, <span id="thanks-name"></span>!</h2>
+        <p class="lead">Thank you so much for supporting my work. It truly means a lot.</p>
+        <div class="done-box">
+          <figure class="thanks-video">
+            <video id="thanks-video" controls playsinline preload="none" poster="../assets/thank-you.jpg" aria-label="A thank-you message from Tatianna">
+              <source src="../assets/thank-you.mp4" type="video/mp4">
+            </video>
+            <figcaption>A little thank-you from me</figcaption>
+          </figure>
+          <a class="btn big" href="../read/">Open the interactive edition</a>
+          <a class="btn big ghost" id="pdf-link" href="#" target="_blank" rel="noopener">Download the PDF</a>
+          <div class="pw">
+            <span>Your password for other devices:</span>
+            <code id="pw"></code>
+            <button type="button" id="copy-pw">Copy</button>
+          </div>
+          <p class="small">This browser is already signed in to the interactive edition. The password is also printed in your PDF. Save this page’s links somewhere safe; I’ll also match your order number <span class="order-no" id="order-no-3"></span> to your payment.</p>
+          <p class="small"><button class="restart" type="button" id="restart">Buy another copy</button></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+  // ==================================================================
+  // SETTINGS
+  // ORDER FORM: paste the "Fragments orders" Google Form's formResponse
+  // link and its question codes between the quotes. Until then the page
+  // works but orders are not recorded.
+  // PDF LINK: paste the Google Drive download link of the PDF.
+  // ZELLE: paste the email or phone number buyers send Zelle payments to;
+  // leave it empty to hide the Zelle option.
+  // ==================================================================
+  const SETTINGS = {
+    orderForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeh7qPKhDDwy_0ufZLKbKfGBBS9jIXgQbelDgSFBz0urpBcLg/formResponse',
+    fields: { order: 'entry.264396950', version: 'entry.1339187396', amount: 'entry.1090057653', method: 'entry.212820953',
+              name: 'entry.2076707250', email: 'entry.188223914', from: 'entry.1155890927', paid: 'entry.741221746' },
+    pdfLink: 'https://drive.google.com/uc?export=download&id=1SJ1mEw3gZGhbK3pn2XpGRYDU0AQH7BuZ',
+    zelleTo: 'dugue.tatianna@gmail.com',
+    zelleName: 'Tatianna',
+    zelleLink: 'https://enroll.zellepay.com/qr-codes?data=eyJuYW1lIjoiVGF0aWFubmEiLCJ0b2tlbiI6ImR1Z3VlLnRhdGlhbm5hQGdtYWlsLmNvbSJ9',
+    venmo: 'Tatianna-Dugue',
+    paypal: 'annatatimusic',
+    helpEmail: 'dugue.tatianna@gmail.com'
+  };
+  const ready = u => u && !u.startsWith('PASTE-');
+  const $ = s => document.querySelector(s);
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem('fragments:' + k)); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem('fragments:' + k, JSON.stringify(v)); } catch {} },
+    del(k) { try { localStorage.removeItem('fragments:' + k); } catch {} }
+  };
+
+  if (!SETTINGS.zelleTo) $('[data-zelle]').remove();
+  $('#help-mail').textContent = SETTINGS.helpEmail;
+  $('#help-mail').href = 'mailto:' + SETTINGS.helpEmail;
+
+  // ---- steps ----
+  let shown = 0;
+  function show(n) {
+    for (const i of [1, 2, 3]) $('#step' + i).hidden = i !== n;
+    // on phones the card sits below the cover: bring the new step into view
+    if (shown && shown !== n) $('.card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    shown = n;
+    document.querySelectorAll('.steps li').forEach(li => {
+      const s = Number(li.dataset.s);
+      li.classList.toggle('on', s === n); li.classList.toggle('done', s < n);
+      if (s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+
+  // ---- send the order to Tatianna's sheet ----
+  async function record(o, paid) {
+    if (!ready(SETTINGS.orderForm) || !SETTINGS.fields.order) return;
+    const f = SETTINGS.fields, body = new URLSearchParams();
+    const put = (k, v) => { if (f[k]) body.set(f[k], v); };
+    put('order', o.id); put('version', 'Digital Copy & Interactive Edition'); put('amount', '$' + o.amount); put('method', o.method);
+    put('name', o.name); put('email', o.email); put('from', o.from || o.name); put('paid', paid);
+    try { await fetch(SETTINGS.orderForm, { method: 'POST', mode: 'no-cors', body }); } catch {}
+  }
+
+  // ---- step 1 ----
+  const otherWrap = $('#other-wrap');
+  document.querySelectorAll('input[name=amt]').forEach(r => r.addEventListener('change', () => {
+    otherWrap.hidden = r.value !== 'other' || !r.checked;
+    if (!otherWrap.hidden) $('#other').focus();
+  }));
+  const newId = () => 'FRAG-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+  $('#details').addEventListener('submit', e => {
+    e.preventDefault();
+    const err = $('#err1');
+    const name = $('#name').value.trim(), email = $('#email').value.trim();
+    const method = $('input[name=method]:checked').value;
+    let amount = $('input[name=amt]:checked').value;
+    if (amount === 'other') amount = String(Math.round(Number($('#other').value)));
+    if (!name) { err.textContent = 'Please add your name.'; $('#name').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please check your email address.'; $('#email').focus(); return; }
+    if (!(Number(amount) >= 15)) { err.textContent = 'The digital edition is $15 or more.'; $('#other').focus(); return; }
+    err.textContent = '';
+    const prev = store.get('order');
+    const o = { id: prev && prev.step === 2 && prev.email === email ? prev.id : newId(), name, email, from: $('#from').value.trim(), method, amount, step: 2, at: Date.now() };
+    store.set('order', o);
+    record(o, 'Not yet (started checkout)');
+    startPay(o);
+  });
+
+  // ---- step 2 ----
+  function startPay(o) {
+    $('#pay-amt').textContent = '$' + o.amount;
+    $('#order-no').textContent = o.id;
+    const note = `Fragments e-book ${o.id}`;
+    const link = $('#pay-link'), how = $('#how');
+    link.hidden = false;
+    if (o.method === 'Venmo') {
+      link.textContent = `Pay $${o.amount} with Venmo`;
+      link.href = `https://venmo.com/?txn=pay&audience=private&recipients=${SETTINGS.venmo}&amount=${o.amount}&note=${encodeURIComponent(note)}`;
+      how.innerHTML = `<strong>Paying on Venmo</strong><ol><li>Send <strong>$${o.amount}</strong> to <a href="https://venmo.com/u/${SETTINGS.venmo}" target="_blank" rel="noopener">@${SETTINGS.venmo}</a>.</li><li>Add the note <span class="order-no"></span>.</li><li>If Venmo asks, mark it as a purchase (goods and services).</li></ol>`;
+    } else if (o.method === 'PayPal') {
+      link.textContent = `Pay $${o.amount} with PayPal`;
+      link.href = `https://www.paypal.com/paypalme/${SETTINGS.paypal}/${o.amount}`;
+      how.innerHTML = `<strong>Paying on PayPal</strong><ol><li>Send <strong>$${o.amount}</strong> to <strong>@${SETTINGS.paypal}</strong>.</li><li>Add the note <span class="order-no"></span>.</li><li>If PayPal asks what it’s for, choose goods and services.</li></ol>`;
+    } else {
+      link.textContent = `Pay $${o.amount} with Zelle`;
+      link.href = SETTINGS.zelleLink;
+      how.innerHTML = `<strong>Paying with Zelle</strong><ol><li>Open Zelle in your banking app, or use the button above.</li><li>Send <strong>$${o.amount}</strong> to <strong></strong> (${SETTINGS.zelleName}).</li><li>Add the note <span class="order-no"></span>.</li></ol>`;
+      how.querySelector('li:nth-child(2) strong:nth-of-type(2)').textContent = SETTINGS.zelleTo;
+    }
+    how.querySelectorAll('.order-no').forEach(s => s.textContent = note);
+    show(2);
+  }
+  // when they come back from paying, ask whether it went through
+  let leftAt = 0;
+  $('#pay-link').addEventListener('click', () => { leftAt = Date.now(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !$('#step2').hidden && leftAt) $('#welcome-back').classList.add('show');
+    if (document.visibilityState === 'hidden' && !$('#step2').hidden && !leftAt) leftAt = Date.now();
+  });
+  $('#change').addEventListener('click', () => { const o = store.get('order'); fill(o); show(1); });
+  $('#paid').addEventListener('click', async () => {
+    const o = store.get('order'); if (!o) return show(1);
+    o.step = 3; store.set('order', o);
+    record(o, 'Yes');
+    await finish(o);
+  });
+
+  // ---- step 3 ----
+  const PW = atob('VDYyU1RORU1HQVJG').split('').reverse().join('');
+  async function signInReader() {
+    // sign this browser in to the interactive edition, so it opens without the password
+    try {
+      const lock = await (await fetch('../read/lock.json', { cache: 'no-cache' })).json();
+      const salt = Uint8Array.from(atob(lock.salt), c => c.charCodeAt(0));
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(PW.toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: lock.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+      store.set('key', btoa(String.fromCharCode(...raw)));
+    } catch {}
+  }
+  async function finish(o) {
+    $('#thanks-name').textContent = o.name.split(' ')[0];
+    $('#order-no-3').textContent = o.id;
+    $('#pw').textContent = PW;
+    const pdf = $('#pdf-link');
+    if (ready(SETTINGS.pdfLink)) pdf.href = SETTINGS.pdfLink;
+    else { pdf.removeAttribute('href'); pdf.textContent = 'PDF link coming soon'; pdf.setAttribute('aria-disabled', 'true'); }
+    show(3);
+    signInReader();
+  }
+  $('#copy-pw').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(PW); $('#copy-pw').textContent = 'Copied'; } catch { $('#copy-pw').textContent = 'Select and copy it'; }
+  });
+  $('#restart').addEventListener('click', () => { store.del('order'); $('#details').reset(); otherWrap.hidden = true; show(1); });
+
+  function fill(o) {
+    if (!o) return;
+    $('#name').value = o.name || ''; $('#email').value = o.email || ''; $('#from').value = o.from || '';
+    const m = document.querySelector(`input[name=method][value="${o.method}"]`); if (m) m.checked = true;
+    const a = document.querySelector(`input[name=amt][value="${o.amount}"]`);
+    if (a) a.checked = true; else { $('input[name=amt][value=other]').checked = true; otherWrap.hidden = false; $('#other').value = o.amount; }
+  }
+
+  // ---- pick up where they left off (e.g. the phone reloaded the page) ----
+  const saved = store.get('order');
+  if (saved && Date.now() - saved.at < 7 * 864e5) {
+    if (saved.step === 3) finish(saved);
+    else if (saved.step === 2) { startPay(saved); leftAt = 1; $('#welcome-back').classList.add('show'); }
+    else show(1);
+  } else show(1);
+}
+</script>
+</body>
+</html>
