@@ -307,15 +307,15 @@ legend{font-size:15px;font-weight:700;padding:0;margin-bottom:8px}
     if (o.method === 'Venmo') {
       link.textContent = `Pay $${o.amount} with Venmo`;
       link.href = `https://venmo.com/?txn=pay&audience=private&recipients=${SETTINGS.venmo}&amount=${o.amount}&note=${encodeURIComponent(note)}`;
-      how.innerHTML = `<strong>Paying on Venmo</strong><ol><li>Send <strong>$${o.amount}</strong> to <a href="https://venmo.com/u/${SETTINGS.venmo}" target="_blank" rel="noopener">@${SETTINGS.venmo}</a>.</li><li>Add the note <span class="order-no"></span>.</li></ol>`;
+      how.innerHTML = `<strong>Paying on Venmo</strong><ol><li>Send <strong>$${o.amount}</strong> to <a href="https://venmo.com/u/${SETTINGS.venmo}" target="_blank" rel="noopener">@${SETTINGS.venmo}</a>, code is <b> 2765 </b>.</li><li>Add in the note <span class="order-no"></span>.</li></ol>`;
     } else if (o.method === 'PayPal') {
       link.textContent = `Pay $${o.amount} with PayPal`;
       link.href = `https://www.paypal.com/paypalme/${SETTINGS.paypal}/${o.amount}`;
-      how.innerHTML = `<strong>Paying on PayPal</strong><ol><li>Send <strong>$${o.amount}</strong> to <strong>@${SETTINGS.paypal}</strong>.</li><li>Add the note <span class="order-no"></span>.</li></ol>`;
+      how.innerHTML = `<strong>Paying on PayPal</strong><ol><li>Send <strong>$${o.amount}</strong> to <strong>@${SETTINGS.paypal}</strong>.</li><li>Add in the note <span class="order-no"></span>.</li></ol>`;
     } else {
       link.textContent = `Pay $${o.amount} with Zelle`;
       link.href = SETTINGS.zelleLink;
-      how.innerHTML = `<strong>Paying with Zelle</strong><ol><li>Open Zelle in your banking app, or use the button above.</li><li>Send <strong>$${o.amount}</strong> to <strong></strong> (${SETTINGS.zelleName}).</li><li>Add the note <span class="order-no"></span>.</li></ol>`;
+      how.innerHTML = `<strong>Paying with Zelle</strong><ol><li>Open Zelle in your banking app, or use the button above.</li><li>Send <strong>$${o.amount}</strong> to <strong></strong> (${SETTINGS.zelleName}).</li><li>Add in the note <span class="order-no"></span>.</li></ol>`;
       how.querySelector('li:nth-child(2) strong:nth-of-type(2)').textContent = SETTINGS.zelleTo;
     }
     how.querySelectorAll('.order-no').forEach(s => s.textContent = note);
